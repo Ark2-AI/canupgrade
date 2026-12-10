@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>canupgrade · can I upgrade my self-hosted app?</title>
+  <meta name="description" content="Before you bump that image tag: the versions you must stop at and the manual steps, for Immich, Nextcloud, PostgreSQL, Vaultwarden and more. Every line links to its release note.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Summary for language models">
+  <!--JSONLD-->
+</head>
+<body>
+  <main>
+    <p class="crumb">canupgrade</p>
+    <h1>Can I upgrade?</h1>
+    <p class="lede">Pick an app, the version you run and the one you want. You get the versions you have to stop at on the way and the things to change by hand, each linked to the release note it comes from.</p>
+
+    <form id="ask">
+      <label>App
+        <select name="app" required>
+          <!--OPTIONS-->
+        </select>
+      </label>
+      <label>I run
+        <input name="from" required placeholder="1.118.0" autocomplete="off" spellcheck="false">
+      </label>
+      <label>I want
+        <input name="to" placeholder="newest known" autocomplete="off" spellcheck="false">
+      </label>
+      <button>Check</button>
+    </form>
+    <noscript><p class="muted">The checker needs JavaScript. The app pages below work without it.</p></noscript>
+    <section id="result" aria-live="polite"></section>
+
+    <h2>What is in here</h2>
+    <table>
+      <thead><tr><th>App</th><th class="num">Releases</th><th>Rules</th></tr></thead>
+      <tbody>
+        <!--ROWS-->
+      </tbody>
+    </table>
+    <p>An app missing, or a release you got burned by? Each app is one small YAML file, and every line needs a link to the upstream note. Pull requests welcome.</p>
+
+    <h2>For scripts and assistants</h2>
+    <p>Same data as <a href="api/apps.json">JSON</a>, as plain text in <a href="llms.txt">llms.txt</a>, from the terminal with <code>npx canupgrade scan docker-compose.yml</code>, and as an MCP server: <code>npx -y -p canupgrade canupgrade-mcp</code>.</p>
+
+    <p class="muted foot">No tracking, no account. Not affiliated with any of the projects listed.</p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "canupgrade",
+  "version": "0.1.0",
+  "description": "Can I upgrade my self-hosted app? Breaking changes and required intermediate versions, each linked to its release note.",
+  "keywords": [
+    "self-hosted",
+    "upgrade",
+    "breaking-changes",
+    "docker-compose",
+    "homelab",
+    "mcp"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "canupgrade": "bin/canupgrade.js",
+    "canupgrade-mcp": "mcp/server.js"
+  },
+  "files": [
+    "bin",
+    "mcp",
+    "src",
+    "data"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "yaml": "^2.8.1"
+  }
+}

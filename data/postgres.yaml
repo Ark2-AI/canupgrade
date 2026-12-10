@@ -1,0 +1,25 @@
+id: postgres
+name: PostgreSQL (official Docker image)
+homepage: https://www.postgresql.org
+images:
+  - postgres
+
+majors:
+  skip: true
+  breaking: true
+  actions:
+    - "The data directory format changes between major versions: changing the image tag alone will not start on old data. Migrate with pg_dumpall and restore, pg_upgrade, or logical replication."
+    - "You can jump several major versions at once, but read the release notes of every version in between."
+  source: https://www.postgresql.org/docs/current/upgrading.html
+
+releases:
+  - version: "18.0"
+    breaking: true
+    actions:
+      - "The image now keeps data in `/var/lib/postgresql/18/docker` and declares `VOLUME /var/lib/postgresql`. Mount your volume at `/var/lib/postgresql`, not `/var/lib/postgresql/data`."
+      - "Existing data has to move into a `<major>/docker` subdirectory of the volume, or set PGDATA explicitly to keep the old layout."
+    source: https://hub.docker.com/_/postgres
+
+notes:
+  - text: "Minor releases never change the storage format: pulling the new image and restarting is enough."
+    source: https://www.postgresql.org/docs/current/upgrading.html

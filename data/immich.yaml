@@ -1,0 +1,64 @@
+id: immich
+name: Immich
+homepage: https://immich.app
+images:
+  - ghcr.io/immich-app/immich-server
+
+releases:
+  - version: "1.105.0"
+    breaking: true
+    actions:
+      - "External library import paths no longer accept wildcards. Replace glob import paths with plain directory paths (exclusion paths still accept globs)."
+    source: https://github.com/immich-app/immich/discussions/9486
+
+  - version: "1.106.1"
+    breaking: true
+    actions:
+      - "Keep the mobile app and the server on the same version."
+      - "Rename environment variables: SERVER_PORT, MICROSERVICES_PORT and MACHINE_LEARNING_PORT become IMMICH_PORT; HOST and MACHINE_LEARNING_HOST become IMMICH_HOST; LOG_LEVEL becomes IMMICH_LOG_LEVEL."
+      - "Remove the immich-microservices service from docker-compose.yml, then run `docker compose down --remove-orphans`."
+    source: https://github.com/immich-app/immich/discussions/10110
+
+  - version: "1.113.0"
+    breaking: true
+    actions:
+      - "If mobile users log in with OAuth, change the redirect URI in your OAuth provider from `app.immich:/` to `app.immich:///oauth-callback`."
+    source: https://github.com/immich-app/immich/discussions/12151
+
+  - version: "1.118.0"
+    breaking: true
+    actions:
+      - "In docker-compose.yml, change the immich-server port mapping from `2283:3001` to `2283:2283`. Reverse proxies pointing at port 3001 must point at 2283."
+      - "Remove the `command` lines from immich-server and delete the immich-microservices service, then run `docker compose down --remove-orphans`."
+    source: https://github.com/immich-app/immich/discussions/13459
+
+  - version: "1.133.0"
+    breaking: true
+    requires: "1.107.2"
+    actions:
+      - "Back up the database first."
+      - "Replace the database image with `ghcr.io/immich-app/postgres:14-vectorchord0.3.0-pgvectors0.2.0` (Postgres 16 users take the matching 16 tag)."
+      - "Remove the healthcheck and command block from the database service, as shown in the release notes."
+      - "Once migrated, do not downgrade below 1.133.0."
+    source: https://github.com/immich-app/immich/discussions/18429
+
+  - version: "1.136.0"
+    breaking: true
+    actions:
+      - "Only if IMMICH_MEDIA_LOCATION is a relative path in .env: change it to an absolute path, recreate the containers with `--force-recreate`, then run `immich-admin change-media-location` inside the container."
+      - "Scoped API keys now get a forbidden error on routes without a declared permission. Third-party apps may be affected."
+    source: https://github.com/immich-app/immich/discussions/20133
+
+  - version: "1.137.0"
+    breaking: true
+    requires: "1.132.0"
+    actions:
+      - "Immich must have started at least once on 1.132.0 or later before this upgrade. Nothing else to do if that is the case."
+    source: https://github.com/immich-app/immich/discussions/20481
+
+  - version: "3.0.0"
+    breaking: true
+    actions:
+      - "In .env, change `IMMICH_VERSION=v2` to `IMMICH_VERSION=v3`, then `docker compose pull && docker compose up -d`."
+      - "pgvecto.rs support is gone. If you ran Immich before 1.133.0 and never migrated to VectorChord, follow the migration guide linked in the release first."
+    source: https://github.com/immich-app/immich/discussions/29439

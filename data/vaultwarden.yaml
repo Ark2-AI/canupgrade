@@ -1,0 +1,27 @@
+id: vaultwarden
+name: Vaultwarden
+homepage: https://github.com/dani-garcia/vaultwarden
+images:
+  - vaultwarden/server
+
+releases:
+  - version: "1.35.5"
+    breaking: true
+    actions:
+      - "Two-factor \"remember me\" tokens are now valid for 30 days at most, and old tokens stop working right after the upgrade. Users will be asked for 2FA again."
+      - "If you override the admin templates, update them: they changed."
+    source: https://github.com/dani-garcia/vaultwarden/releases/tag/1.35.5
+
+  - version: "1.37.4"
+    breaking: true
+    actions:
+      - "Remove the dropped flags from EXPERIMENTAL_CLIENT_FEATURE_FLAGS and remove DUO_USE_IFRAME. Otherwise saving the admin settings fails."
+      - "Behind a reverse proxy with IP_HEADER=X-Forwarded-For, list every proxy in IP_HEADER_TRUSTED_PROXIES, or rate limiting and logs will see the wrong client IP."
+      - "Alpine image with MariaDB/MySQL whose server has no native TLS: set MARIADB_TLS_DISABLE_PEER_VERIFICATION=1 or the connection may fail."
+    source: https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.4
+
+  - version: "1.37.5"
+    breaking: true
+    actions:
+      - "Config values are now checked at startup and invalid ones stop the server. Check LOGIN_RATELIMIT_MAX_BURST, TRASH_AUTO_DELETE_DAYS, EVENTS_DAYS_RETAIN and SMTP_TIMEOUT (nothing above 65535)."
+    source: https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.5

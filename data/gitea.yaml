@@ -1,0 +1,11 @@
+id: gitea
+name: Gitea
+homepage: https://about.gitea.com
+images:
+  - gitea/gitea
+
+notes:
+  - text: "A minor version bump upgrades the database and there is no way back: an old Gitea cannot run on an upgraded database. Back up the database, config and data first."
+    source: https://docs.gitea.com/installation/upgrade-from-gitea
+  - text: "Clear the configuration warnings shown in Site Administration before upgrading. Gitea may refuse to start in the next version if they are left."
+    source: https://docs.gitea.com/installation/upgrade-from-gitea
