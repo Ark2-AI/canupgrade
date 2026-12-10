@@ -132,8 +132,8 @@ ${list.map(a => `- [${a.name}](${abs(`apps/${a.id}.html`)}): ${summary(a) || 'kn
 - [App list (JSON)](${abs('api/apps.json')}): ids, names and Docker images
 - [Full database as text](${abs('llms-full.txt')}): every rule and breaking release in one file
 - Upgrade plan for any two versions: the home page accepts \`?app=<id>&from=<version>&to=<version>\`
-- MCP server: \`npx -y -p github:Ark2-AI/canupgrade canupgrade-mcp\`, tools \`list_apps\` and \`plan_upgrade\`
-- CLI: \`npx github:Ark2-AI/canupgrade <app> <from> [to]\` or \`npx github:Ark2-AI/canupgrade scan docker-compose.yml\`
+- MCP server: \`npx -y -p canupgrade canupgrade-mcp\`, tools \`list_apps\` and \`plan_upgrade\`
+- CLI: \`npx canupgrade <app> <from> [to]\` or \`npx canupgrade scan docker-compose.yml\`
 `;
 }
 
