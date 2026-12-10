@@ -17,7 +17,6 @@
     "url": "git+https://github.com/Ark2-AI/canupgrade.git"
   },
   "bugs": "https://github.com/Ark2-AI/canupgrade/issues",
-  "mcpName": "io.github.Ark2-AI/canupgrade",
   "type": "module",
   "bin": {
     "canupgrade": "bin/canupgrade.js",
