@@ -1,5 +1,5 @@
 {
-  "name": "canupgrade",
+  "name": "@ark2ai/canupgrade",
   "version": "0.1.0",
   "description": "Can I upgrade my self-hosted app? Breaking changes and required intermediate versions, each linked to its release note.",
   "keywords": [

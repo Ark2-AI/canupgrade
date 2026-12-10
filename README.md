@@ -3,7 +3,7 @@
 Before you bump that image tag: which versions you have to stop at on the way, and what you have to change by hand. For self-hosted apps, every line linked to the release note it comes from.
 
 ```
-$ npx canupgrade immich 1.100.0 3.0.0
+$ npx @ark2ai/canupgrade immich 1.100.0 3.0.0
 Immich 1.100.0 -> 3.0.0: manual steps needed.
 
 Stop at these versions on the way:
@@ -26,7 +26,7 @@ Update notifiers tell you that a new version exists. Some of them read the relea
 **Against your compose file.** It reads the image tags, including the ones set in `.env`:
 
 ```
-npx canupgrade scan docker-compose.yml
+npx @ark2ai/canupgrade scan docker-compose.yml
 ```
 
 Exit code is 0 when nothing known breaks, 2 when there are manual steps, 1 on error, so it fits in a script or a CI job. Add `--json` for machine output.
@@ -36,7 +36,7 @@ Exit code is 0 when nothing known breaks, 2 when there are manual steps, 1 on er
 ```json
 {
   "mcpServers": {
-    "canupgrade": { "command": "npx", "args": ["-y", "-p", "canupgrade", "canupgrade-mcp"] }
+    "canupgrade": { "command": "npx", "args": ["-y", "-p", "@ark2ai/canupgrade", "canupgrade-mcp"] }
   }
 }
 ```
