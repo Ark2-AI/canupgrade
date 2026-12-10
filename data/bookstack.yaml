@@ -1,0 +1,77 @@
+id: bookstack
+name: BookStack
+homepage: https://www.bookstackapp.com
+images:
+  - lscr.io/linuxserver/bookstack
+  - linuxserver/bookstack
+  - solidnerd/bookstack
+
+releases:
+  - version: "22.09"
+    breaking: true
+    actions:
+      - "Rebuild the reference index after upgrading with the Regenerate References command or the button in Settings > Maintenance."
+    source: https://www.bookstackapp.com/docs/admin/updates/
+
+  - version: "23.01"
+    breaking: true
+    actions:
+      - "Permissions are regenerated during `php artisan migrate`. Plan extra time for the migration on large instances, and check complex permission setups afterwards."
+    source: https://www.bookstackapp.com/docs/admin/updates/
+
+  - version: "23.06"
+    breaking: true
+    actions:
+      - "SSL is dropped for mail sending. If you use `MAIL_ENCRYPTION=ssl`, send a test email from Settings > Maintenance after the upgrade."
+    source: https://www.bookstackapp.com/docs/admin/updates/
+
+  - version: "24.05"
+    breaking: true
+    actions:
+      - "PHP 8.1 and Composer 2.2 or later are required (container images already ship them)."
+      - "`WKHTMLTOPDF` is deprecated. Move to the new `EXPORT_PDF_COMMAND` option."
+    source: https://www.bookstackapp.com/docs/admin/updates/
+
+  - version: "25.02"
+    breaking: true
+    actions:
+      - "PHP 8.2 or later is required."
+      - "A `public/` folder inside the active theme folder is now publicly served. Rename it before upgrading if it should stay private."
+    source: https://www.bookstackapp.com/docs/admin/updates/
+
+  - version: "25.11"
+    breaking: true
+    actions:
+      - "Large database structure changes: take a backup and allow minutes, not seconds, for the migration on big instances."
+      - "`APP_NAME` is no longer used as the cache key. Use `CACHE_PREFIX` if you relied on it to avoid cache collisions."
+    source: https://www.bookstackapp.com/docs/admin/updates/
+
+  - version: "25.12"
+    breaking: true
+    actions:
+      - "Minimum database is now MySQL 8.0 or MariaDB 10.6. Upgrade an older database first."
+    source: https://www.bookstackapp.com/docs/admin/updates/
+
+  - version: "26.05"
+    breaking: true
+    actions:
+      - "Make sure `storage/fonts` and its subfolders are writable by the web server, or PDF exports fail."
+      - "Revision access is now controlled separately from pages. Check role permissions if users lose access to revisions."
+    source: https://www.bookstackapp.com/docs/admin/updates/
+
+  - version: "26.09"
+    breaking: true
+    actions:
+      - "`APP_KEY` must be set. There is no default value any more, and BookStack errors without it."
+    source: https://www.bookstackapp.com/docs/admin/updates/
+
+  - version: "26.12"
+    breaking: true
+    actions:
+      - "PHP 8.3 or later is required."
+      - "Webhook payloads rename `summary` fields to `changelog`. Update webhook consumers."
+    source: https://www.bookstackapp.com/docs/admin/updates/
+
+notes:
+  - text: "Read the version-specific instructions for every release between your version and the target: they also list security fixes."
+    source: https://www.bookstackapp.com/docs/admin/updates/

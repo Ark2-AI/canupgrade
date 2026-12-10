@@ -1,0 +1,13 @@
+id: photoprism
+name: PhotoPrism
+homepage: https://www.photoprism.app
+images:
+  - photoprism/photoprism
+
+notes:
+  - text: "A new version may upgrade the index database when it starts. Back up the database before updating, especially before a major update, so you can go back to the previous version."
+    source: https://docs.photoprism.app/getting-started/updates/
+  - text: "After a major update, run a complete rescan, and read the notes of each release in between for changes that affect your library."
+    source: https://docs.photoprism.app/getting-started/updates/
+  - text: "Compare your compose.yaml with the current examples from time to time: they may add new config options."
+    source: https://docs.photoprism.app/getting-started/updates/

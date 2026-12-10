@@ -1,0 +1,15 @@
+id: pihole
+name: Pi-hole (Docker image)
+homepage: https://pi-hole.net
+images:
+  - pihole/pihole
+
+releases:
+  - version: "2025.02.0"
+    breaking: true
+    actions:
+      - "The image moves to Pi-hole v6 (2024.07.0 was the last v5 image). Nearly all old environment variables are removed: use their `FTLCONF_` equivalents, e.g. `WEBPASSWORD` becomes `FTLCONF_webserver_api_password`, `PIHOLE_DNS_` becomes `FTLCONF_dns_upstreams`, `WEB_PORT` becomes `FTLCONF_webserver_port`."
+      - "Replace the `REV_SERVER*` variables with a single `FTLCONF_dns_revServers` value (`enabled,cidr,server#port,domain`)."
+      - "Files in `/etc/dnsmasq.d/` are no longer read by default. Set `FTLCONF_misc_etc_dnsmasq_d: 'true'` to keep using them, or move single lines to `FTLCONF_misc_dnsmasq_lines`."
+      - "Delete variables that no longer do anything, such as `DNS1`, `DNS2`, `ServerIP`, `VIRTUAL_HOST`, `IPV6`, `TEMPERATUREUNIT` and `CONDITIONAL_FORWARDING*`."
+    source: https://docs.pi-hole.net/docker/upgrading/v5-v6/

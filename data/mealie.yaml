@@ -1,0 +1,38 @@
+id: mealie
+name: Mealie
+homepage: https://mealie.io
+images:
+  - ghcr.io/mealie-recipes/mealie
+  - hkotel/mealie
+
+releases:
+  - version: "1.0.0"
+    breaking: true
+    actions:
+      - "v1 is a new application: there is no in-place upgrade from 0.5.x. Stand up a new v1 instance, export a backup (with recipes) from the old one, and import it at `/group/migrations` with the Mealie migrator."
+      - "API endpoints changed, and recipes are private by default."
+    source: https://docs.mealie.io/documentation/getting-started/migrating-to-mealie-v1/
+
+  - version: "2.0.0"
+    breaking: true
+    actions:
+      - "OIDC: make the Mealie client confidential in your identity provider and set its secret in `OIDC_CLIENT_SECRET`. Users in `OIDC_ADMIN_GROUP` no longer also need `OIDC_USER_GROUP`."
+      - "Households were added and several API routes changed: update API integrations."
+    source: https://docs.mealie.io/documentation/getting-started/authentication/oidc-v2/
+
+  - version: "3.0.0"
+    breaking: true
+    actions:
+      - "Admin user routes moved from `/api/users` to `/api/admin/users`. Update scripts that call them."
+      - "Backend Jinja2 template rendering is removed."
+    source: https://github.com/mealie-recipes/mealie/releases/tag/v3.0.0
+
+  - version: "3.21.0"
+    breaking: true
+    actions:
+      - "OIDC logins now require the `email_verified` claim. Configure your identity provider to send it, or set `OIDC_REQUIRES_EMAIL_VERIFICATION=false`."
+    source: https://docs.mealie.io/documentation/getting-started/authentication/oidc-v2/
+
+notes:
+  - text: "A backup can be restored into any instance running the same or a newer Mealie version."
+    source: https://docs.mealie.io/documentation/getting-started/migrating-to-mealie-v1/

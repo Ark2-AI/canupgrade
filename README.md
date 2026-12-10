@@ -47,7 +47,7 @@ Then ask "can I go straight from Immich 1.120 to 3.0?" and the answer comes with
 
 ## What is covered
 
-Immich, Nextcloud, PostgreSQL (official Docker image), Vaultwarden and Gitea for now. It is early. The useful part is what people add.
+26 apps so far: authentik, BookStack, Forgejo, Gitea, GitLab, Grafana, Home Assistant, Immich, Jellyfin, Keycloak, MariaDB, Mastodon, Mattermost, Mealie, Matrix Synapse, n8n, Nextcloud, Paperless-ngx, PhotoPrism, Pi-hole, Plausible, PostgreSQL, Seafile, Traefik, Uptime Kuma and Vaultwarden. The useful part is what people add.
 
 ## Add an app or a release
 

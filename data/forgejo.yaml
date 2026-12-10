@@ -1,0 +1,33 @@
+id: forgejo
+name: Forgejo
+homepage: https://forgejo.org
+images:
+  - codeberg.org/forgejo/forgejo
+
+majors:
+  skip: true
+  breaking: true
+  actions:
+    - "A new major version contains breaking changes: take a full backup (required for a major upgrade) and read the breaking changes in the release notes of every major in between."
+    - "Run `forgejo manager flush-queues` before stopping the old version: queued data is not guaranteed to be compatible between versions."
+    - "After the upgrade, run `forgejo doctor check --all` and check the web interface before going back to normal use."
+  source: https://forgejo.org/docs/latest/admin/upgrade/
+
+releases:
+  - version: "16.0.0"
+    breaking: false
+    actions:
+      - "Optional clean-up: Git hooks are now centralised, so the auto-generated hooks, sample files and `description` files in each repository can be deleted (commands in the upgrade guide)."
+    source: https://forgejo.org/docs/latest/admin/upgrade/
+
+  - version: "17.0.0"
+    breaking: false
+    actions:
+      - "Optional clean-up: the `pulls` directories with migrated pull request patches are no longer used and can be deleted."
+    source: https://forgejo.org/docs/latest/admin/upgrade/
+
+notes:
+  - text: "Coming from Gitea: only Gitea up to 1.22 can be migrated, and only to Forgejo 10.0.x. Upgrade from 10.0.x to later Forgejo versions afterwards."
+    source: https://forgejo.org/docs/latest/admin/upgrade/
+  - text: "Docker installs need Docker 20.10.6 or later."
+    source: https://forgejo.org/docs/latest/admin/upgrade/

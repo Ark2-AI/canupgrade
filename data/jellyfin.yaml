@@ -1,0 +1,37 @@
+id: jellyfin
+name: Jellyfin
+homepage: https://jellyfin.org
+images:
+  - jellyfin/jellyfin
+  - lscr.io/linuxserver/jellyfin
+  - linuxserver/jellyfin
+
+releases:
+  - version: "10.9.0"
+    breaking: true
+    actions:
+      - "Docker: remove the `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT` environment variable if the home page fails to load."
+      - "DLNA moved to a plugin: install the DLNA plugin if you need it. The EasyPassword (PIN) login is removed."
+      - "FFmpeg paths in `encoding.xml` are deprecated: set them with the `--ffmpeg` flag."
+    source: https://jellyfin.org/posts/jellyfin-release-10.9.0/
+
+  - version: "10.10.0"
+    breaking: true
+    actions:
+      - "Network paths in libraries are removed and no longer work. Point libraries at local or mounted paths."
+      - "With Trickplay enabled, the first start runs a long migration. Watch the logs and wait for it to finish."
+    source: https://jellyfin.org/posts/jellyfin-release-10.10.0/
+
+  - version: "10.11.0"
+    breaking: true
+    requires: "10.10.7"
+    actions:
+      - "Stop Jellyfin and take a full manual backup of the data and config directories."
+      - "Expect long database migrations (up to several hours on large libraries). Do not interrupt them."
+      - "Reset Library Page Size to the default of 100 before upgrading, then run a full library scan afterwards."
+      - "32-bit ARM (armhf) is no longer supported: ARM hosts need a 64-bit OS."
+    source: https://jellyfin.org/posts/jellyfin-release-10.11.0/
+
+notes:
+  - text: "Back up the data and configuration directories before every major release: restoring the backup is the only way to downgrade."
+    source: https://jellyfin.org/posts/jellyfin-release-10.9.0/

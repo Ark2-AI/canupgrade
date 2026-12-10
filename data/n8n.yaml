@@ -1,0 +1,29 @@
+id: n8n
+name: n8n
+homepage: https://n8n.io
+images:
+  - n8nio/n8n
+  - docker.n8n.io/n8nio/n8n
+
+releases:
+  - version: "1.0.0"
+    breaking: true
+    actions:
+      - "Back up n8n and update to the latest 0.x release first, check it starts cleanly, then go to 1.0."
+      - "The container now runs as user `node` instead of root. Fix volume permissions if the logs show permission errors."
+      - "The entrypoint changed: drop `n8n` from custom commands (`n8n worker --concurrency=5` becomes `worker --concurrency=5`). The Debian and RHEL images are gone."
+      - "User management is mandatory: BasicAuth and External JWT authentication are removed."
+      - "Rename `WEBHOOK_TUNNEL_URL` to `WEBHOOK_URL`, and remove `N8N_USE_DEPRECATED_REQUEST_LIB`."
+      - "Install custom nodes in `~/.n8n/custom` (or `N8N_CUSTOM_EXTENSIONS`); the global node_modules directory is no longer scanned."
+    source: https://docs.n8n.io/1-0-migration-checklist/
+
+  - version: "2.0.0"
+    breaking: true
+    actions:
+      - "MySQL and MariaDB are no longer supported as the n8n database. Move to PostgreSQL or SQLite with the database migration tool before upgrading."
+      - "Task runners are on by default. Set `N8N_RUNNERS_ENABLED=true` on 1.x to test first. External-mode runners must use the separate `n8nio/runners` image."
+      - "Code nodes can no longer read environment variables (`N8N_BLOCK_ENV_ACCESS_IN_NODE` defaults to true), and the ExecuteCommand and LocalFileTrigger nodes are disabled (re-enable via `NODES_EXCLUDE`)."
+      - "File nodes are limited to `~/.n8n-files` unless `N8N_RESTRICT_FILE_ACCESS_TO` is set; OAuth callbacks now require authentication."
+      - "Remove `QUEUE_WORKER_MAX_STALLED_COUNT` and `N8N_CONFIG_FILES`; the in-memory binary data mode is gone. Replace Start nodes with a Manual Trigger or Execute Workflow Trigger."
+      - "The `.env` parser changed: quote values containing backticks, and `#` now starts a comment."
+    source: https://docs.n8n.io/2-0-breaking-changes/

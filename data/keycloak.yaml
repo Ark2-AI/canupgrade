@@ -1,0 +1,21 @@
+id: keycloak
+name: Keycloak
+homepage: https://www.keycloak.org
+images:
+  - quay.io/keycloak/keycloak
+
+releases:
+  - version: "25.0.0"
+    breaking: true
+    actions:
+      - "Hostname v2 options are on by default and the old ones are no longer recognised: replace `hostname-url` with `hostname`, `hostname-admin-url` with `hostname-admin` (full URL only), `hostname-strict-backchannel` with `hostname-backchannel-dynamic`, and drop `hostname-path` and `hostname-port`."
+    source: https://www.keycloak.org/docs/latest/upgrading/index.html
+
+  - version: "26.0.0"
+    breaking: true
+    actions:
+      - "The `proxy` option is removed: use `proxy-headers` together with the hostname options."
+      - "The hostname v1 feature is removed: migrate to hostname v2 first if you still use it."
+      - "All user sessions are now persisted in the database. With a custom Infinispan config, limit the `sessions`, `clientSessions`, `offlineSessions` and `offlineClientSessions` caches as shown in the guide."
+      - "Additional datasources must use XA (`--transaction-xa-enabled=true` for the default one). The GELF log handler is removed, and `/js/keycloak.js` is no longer served by the server."
+    source: https://www.keycloak.org/docs/latest/upgrading/index.html

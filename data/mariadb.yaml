@@ -1,0 +1,31 @@
+id: mariadb
+name: MariaDB (official Docker image)
+homepage: https://mariadb.org
+images:
+  - mariadb
+
+releases:
+  - version: "11.4.0"
+    breaking: true
+    actions:
+      - "Remove `innodb_defragment` and the other `innodb_defragment_*` options and `debug_no_thread_alarm` from your option files."
+      - "`innodb_purge_batch_size` now defaults to 1000 and optimizer_switch defaults changed. Check performance-sensitive settings after the upgrade."
+    source: https://mariadb.com/docs/server/server-management/install-and-upgrade-mariadb/upgrading/mariadb-community-server-upgrade-paths/upgrading-from-mariadb-10-11-to-mariadb-11-4
+
+  - version: "11.8.0"
+    breaking: true
+    actions:
+      - "Under Repeatable Read, InnoDB now enforces snapshot isolation: DELETE or UPDATE after a read can fail if another transaction changed the rows. Test applications that rely on the old behaviour."
+      - "Remove `wsrep_load_data_splitting` from Galera option files."
+    source: https://mariadb.com/docs/server/server-management/install-and-upgrade-mariadb/upgrading/mariadb-community-server-upgrade-paths/upgrading-from-mariadb-11-4-to-mariadb-11-8
+
+  - version: "12.3.0"
+    breaking: true
+    actions:
+      - "Replace `storage_engine` with `default_storage_engine` and remove `large_page_size` from option files."
+      - "`CONVERSION` and `TO_DATE` are now reserved words. Quote or rename identifiers that use them before upgrading."
+    source: https://mariadb.com/docs/server/server-management/install-and-upgrade-mariadb/upgrading/mariadb-community-server-upgrade-paths/upgrading-from-mariadb-11-8-to-mariadb-12-3
+
+notes:
+  - text: "On a new major version the system tables need `mariadb-upgrade`. Set `MARIADB_AUTO_UPGRADE=1` on the container to run it on start; a backup of the system tables is written to the data directory unless `MARIADB_DISABLE_UPGRADE_BACKUP` is set."
+    source: https://hub.docker.com/_/mariadb

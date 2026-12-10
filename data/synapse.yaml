@@ -1,0 +1,62 @@
+id: synapse
+name: Matrix Synapse
+homepage: https://element-hq.github.io/synapse/
+images:
+  - matrixdotorg/synapse
+  - ghcr.io/element-hq/synapse
+
+releases:
+  - version: "1.120.0"
+    breaking: true
+    actions:
+      - "Remove the `experimental_features.msc3886_endpoint` option from the config."
+      - "Authenticated media is now enforced by default. Set `enable_authenticated_media: false` only if old clients or servers must keep downloading new media."
+    source: https://element-hq.github.io/synapse/latest/upgrade.html
+
+  - version: "1.122.0"
+    breaking: true
+    actions:
+      - "PostgreSQL 11 and 12 are no longer supported. Upgrade the database to PostgreSQL 13 or later first."
+    source: https://element-hq.github.io/synapse/latest/upgrade.html
+
+  - version: "1.142.0"
+    breaking: true
+    actions:
+      - "Python 3.10 and SQLite 3.40.0 or later are required. Current Docker images already have them; pip and source installs must upgrade first."
+    source: https://element-hq.github.io/synapse/latest/upgrade.html
+
+  - version: "1.143.0"
+    breaking: true
+    actions:
+      - "PostgreSQL 13 is no longer supported. Upgrade the database to PostgreSQL 14 or later first."
+    source: https://element-hq.github.io/synapse/latest/upgrade.html
+
+  - version: "1.152.0"
+    breaking: true
+    actions:
+      - "If `/quarantine_media` endpoints are routed to a worker, add that worker to the `quarantined_media_changes` stream writer list."
+    source: https://element-hq.github.io/synapse/latest/upgrade.html
+
+  - version: "1.157.0"
+    breaking: true
+    actions:
+      - "`experimental_features.msc3861` auth delegation is gone. Move to the stable `matrix_authentication_service` config section before upgrading."
+    source: https://element-hq.github.io/synapse/latest/upgrade.html
+
+  - version: "1.163.0"
+    breaking: true
+    actions:
+      - "Synapse refuses to start with `limit_profile_requests_to_users_who_share_rooms: true` unless `require_auth_for_profile_requests: true` is also set. Set both, or remove the first one."
+    source: https://element-hq.github.io/synapse/latest/upgrade.html
+
+  - version: "1.165.0"
+    breaking: true
+    actions:
+      - "Python 3.11 or later is required. Current Docker images already have it; pip and source installs must upgrade first."
+    source: https://element-hq.github.io/synapse/latest/upgrade.html
+
+notes:
+  - text: "You do not need to install every version in between, but read the upgrade notes of each one, and let background updates finish after each upgrade before the next one."
+    source: https://element-hq.github.io/synapse/latest/upgrade.html
+  - text: "Rollback is limited by database schema: versions 1.105.1 and later can only be rolled back to 1.100.0. Back up the database before upgrading."
+    source: https://element-hq.github.io/synapse/latest/upgrade.html

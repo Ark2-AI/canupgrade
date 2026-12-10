@@ -1,0 +1,31 @@
+id: plausible
+name: Plausible Community Edition
+homepage: https://plausible.io/self-hosted-web-analytics
+images:
+  - ghcr.io/plausible/community-edition
+  - plausible/analytics
+
+releases:
+  - version: "2.0.0"
+    breaking: true
+    requires: "1.5.1"
+    actions:
+      - "Upgrade ClickHouse to at least `clickhouse/clickhouse-server:22.6-alpine` first."
+      - "v2.0 needs a data migration: follow the steps in the release notes to the end before deploying it."
+    source: https://github.com/plausible/analytics/releases/tag/v2.0.0
+
+  - version: "2.1.0"
+    breaking: true
+    requires: "2.0.0"
+    actions:
+      - "Run v2.0.0 and its data migration first. The image becomes `ghcr.io/plausible/community-edition:v2.1.0`, and `db init-admin` is removed from the container command."
+      - "Upgrade ClickHouse to `clickhouse/clickhouse-server:24.3.3.102-alpine`."
+      - "Replace `CLICKHOUSE_MAX_BUFFER_SIZE` with `CLICKHOUSE_MAX_BUFFER_SIZE_BYTES`; `/app/init-admin.sh` is gone."
+    source: https://github.com/plausible/analytics/releases/tag/v2.1.0
+
+  - version: "3.0.0"
+    breaking: true
+    actions:
+      - "Go straight to 3.0.1, which fixes a bug in 3.0.0."
+      - "Change the ClickHouse image to `clickhouse/clickhouse-server:24.12-alpine` and add `CLICKHOUSE_SKIP_USER_SETUP=1` to its environment."
+    source: https://github.com/plausible/analytics/releases/tag/v3.0.0

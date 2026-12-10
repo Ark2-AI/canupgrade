@@ -1,0 +1,49 @@
+id: paperless-ngx
+name: Paperless-ngx
+homepage: https://docs.paperless-ngx.com
+images:
+  - ghcr.io/paperless-ngx/paperless-ngx
+
+releases:
+  - version: "2.0.0"
+    breaking: true
+    actions:
+      - "The ARMv7 Docker image is no longer built: 32-bit ARM hosts cannot run 2.x."
+      - "Python 3.8 is no longer supported (bare-metal installs)."
+      - "Exports made with 2.0.0 or 2.0.1 miss consumption templates and custom fields: go to 2.1 or later before relying on exports."
+    source: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.0.0
+
+  - version: "2.8.0"
+    breaking: true
+    actions:
+      - "The `admin.logentry` permission is gone: users now need staff status to see the logs."
+    source: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.8.0
+
+  - version: "2.11.0"
+    breaking: true
+    actions:
+      - "Gotenberg v8 is now required. Change the Gotenberg image tag in your compose file to v8."
+    source: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.11.0
+
+  - version: "2.16.0"
+    breaking: true
+    actions:
+      - "The document `created` field is now a date, not a datetime. Check API clients and scripts that read it."
+      - "PostgreSQL 13 support will be removed (Django 5.2 dropped it). Plan a database upgrade."
+    source: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.16.0
+
+  - version: "2.17.0"
+    breaking: true
+    actions:
+      - "If you set up scheduled workflows in 2.16.x with inverted offsets, flip the sign of the offset."
+    source: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.17.0
+
+  - version: "3.0.0"
+    breaking: true
+    actions:
+      - "Document and thumbnail encryption is no longer supported. Decrypt stored documents before upgrading."
+      - "Pre- and post-consume scripts no longer receive positional arguments. Rewrite them to use the environment variables."
+      - "API versions below 9 and API v1 compatibility are removed. Update API clients."
+      - "Advanced database settings were reorganised. Review database-related environment variables against the docs."
+      - "OCR control is now separate from archive file control. Check your OCR settings, and drop pyzbar as barcode reader."
+    source: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.0.0

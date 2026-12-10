@@ -1,0 +1,25 @@
+id: seafile
+name: Seafile
+homepage: https://www.seafile.com
+images:
+  - seafileltd/seafile-mc
+  - seafileltd/seafile-pro-mc
+
+releases:
+  - version: "12.0.0"
+    breaking: true
+    actions:
+      - "Configuration moves to `.env` and `seafile-server.yml`. Back up docker-compose.yml, download the 12.0 `.env`, `seafile-server.yml` and `caddy.yml`, and copy your old settings into `.env`."
+      - "If the MySQL `Activity` table is large, clean it first or the database upgrade takes a long time."
+    source: https://manual.seafile.com/latest/upgrade/upgrade_docker/
+
+  - version: "13.0.0"
+    breaking: true
+    actions:
+      - "Download the new `.yml` files: `elasticsearch.yml` is now separate from `seafile-server.yml`. Add it to COMPOSE_FILE if you still use ElasticSearch."
+      - "Set the cache in `.env` (`CACHE_PROVIDER=redis` is recommended), then remove the `[memcached]`, `[database]` and storage sections from seafile.conf and the `DATABASES` and `CACHES` blocks from seahub_settings.py once they are in `.env`."
+    source: https://manual.seafile.com/latest/upgrade/upgrade_docker/
+
+notes:
+  - text: "Within a major version, changing the image tag is enough. Major upgrades follow a documented path from the previous major (11 to 12, 12 to 13): read the upgrade notes of each."
+    source: https://manual.seafile.com/latest/upgrade/upgrade_docker/

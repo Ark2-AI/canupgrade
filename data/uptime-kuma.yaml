@@ -1,0 +1,19 @@
+id: uptime-kuma
+name: Uptime Kuma
+homepage: https://uptime.kuma.pet
+images:
+  - louislam/uptime-kuma
+
+releases:
+  - version: "2.0.0"
+    breaking: true
+    actions:
+      - "Stop Uptime Kuma and back up the `data` directory, then change the image tag to `louislam/uptime-kuma:2`. Do not use a rootless image for this upgrade."
+      - "The first start aggregates the heartbeat table and can take hours on big databases. Do not interrupt it, or restore the backup and start again."
+      - "Alpine-based images are no longer published, and hosts on Debian or Raspbian Buster should not upgrade."
+      - "JSON backup and restore and the DNS cache for HTTP monitors are removed. Badge `:duration` values now take forms like `24h`, `30d`, `1y`. SMTP templates now use LiquidJS with case-sensitive variables."
+    source: https://github.com/louislam/uptime-kuma/wiki/Migration-From-v1-To-v2
+
+notes:
+  - text: "Coming from v1, also read the changelogs of 2.0.0-beta.0 to 2.0.0-beta.4."
+    source: https://github.com/louislam/uptime-kuma/releases/tag/2.0.0

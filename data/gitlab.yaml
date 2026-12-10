@@ -1,0 +1,133 @@
+id: gitlab
+name: GitLab
+homepage: https://about.gitlab.com
+images:
+  - gitlab/gitlab-ce
+  - gitlab/gitlab-ee
+
+# Each entry below encodes one required upgrade stop: the version after the stop only upgrades from the stop.
+releases:
+  - version: "15.1.0"
+    breaking: false
+    requires: "15.0.5"
+    actions:
+      - "Upgrade to 15.0.5 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "15.5.0"
+    breaking: false
+    requires: "15.4.6"
+    actions:
+      - "Upgrade to 15.4.6 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "16.0.0"
+    breaking: false
+    requires: "15.11.13"
+    actions:
+      - "Upgrade to 15.11.13 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "16.4.0"
+    breaking: false
+    requires: "16.3.9"
+    actions:
+      - "Upgrade to 16.3.9 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "16.8.0"
+    breaking: false
+    requires: "16.7.10"
+    actions:
+      - "Upgrade to 16.7.10 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "17.0.0"
+    breaking: false
+    requires: "16.11.10"
+    actions:
+      - "Upgrade to 16.11.10 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "17.4.0"
+    breaking: false
+    requires: "17.3.7"
+    actions:
+      - "Upgrade to 17.3.7 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "17.6.0"
+    breaking: false
+    requires: "17.5.5"
+    actions:
+      - "Upgrade to 17.5.5 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "17.9.0"
+    breaking: false
+    requires: "17.8.7"
+    actions:
+      - "Upgrade to 17.8.7 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "18.0.0"
+    breaking: false
+    requires: "17.11.7"
+    actions:
+      - "Upgrade to 17.11.7 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "18.3.0"
+    breaking: false
+    requires: "18.2"
+    actions:
+      - "Upgrade to 18.2 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "18.6.0"
+    breaking: false
+    requires: "18.5"
+    actions:
+      - "Upgrade to 18.5 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "18.9.0"
+    breaking: false
+    requires: "18.8"
+    actions:
+      - "Upgrade to 18.8 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "19.0.0"
+    breaking: false
+    requires: "18.11"
+    actions:
+      - "Upgrade to 18.11 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "19.3.0"
+    breaking: false
+    requires: "19.2"
+    actions:
+      - "Upgrade to 19.2 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "19.6.0"
+    breaking: false
+    requires: "19.5"
+    actions:
+      - "Upgrade to 19.5 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+  - version: "19.9.0"
+    breaking: false
+    requires: "19.8"
+    actions:
+      - "Upgrade to 19.8 (the latest patch of that minor) first and let background migrations finish."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+
+notes:
+  - text: "Some stops are only required for certain instances (16.0.10, 16.1.8, 16.2.11, 17.1.8, 15.1.6): check the notes for each on the upgrade paths page."
+    source: https://docs.gitlab.com/update/upgrade_paths/
+  - text: "For every version you upgrade to, read the GitLab upgrade notes for that version."
+    source: https://docs.gitlab.com/update/upgrade_paths/

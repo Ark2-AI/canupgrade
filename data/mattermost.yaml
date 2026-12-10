@@ -1,0 +1,44 @@
+id: mattermost
+name: Mattermost
+homepage: https://mattermost.com
+images:
+  - mattermost/mattermost-team-edition
+  - mattermost/mattermost-enterprise-edition
+
+releases:
+  - version: "10.5.0"
+    breaking: true
+    actions:
+      - "Skip 10.5.0 and 10.5.1: their bundled Jira plugin can lose its settings. If already there, update the Jira plugin to 4.2.1 or later."
+    source: https://docs.mattermost.com/administration-guide/upgrade/important-upgrade-notes.html
+
+  - version: "10.6.0"
+    breaking: true
+    actions:
+      - "PostgreSQL 11 and 12 are no longer supported. Upgrade the database to PostgreSQL 13 or later first."
+    source: https://docs.mattermost.com/administration-guide/upgrade/important-upgrade-notes.html
+
+  - version: "11.0.0"
+    breaking: true
+    actions:
+      - "PostgreSQL 13 is no longer supported: upgrade the database to PostgreSQL 14 or later first. Manually installed plugins are no longer supported."
+      - "The server will not start if `TeamSettings.ExperimentalViewArchivedChannels` is `false` or `ExperimentalSettings.ClientSideCertEnable` is `true`. Fix both settings before upgrading."
+      - "GitLab SSO is no longer available in Team Edition. Several deprecated mmctl commands are removed (e.g. `channel add` becomes `channel users add`)."
+      - "Passwords migrate from bcrypt to PBKDF2 as users log in: downgrading to 10.12 or earlier afterwards can lock those users out."
+    source: https://docs.mattermost.com/administration-guide/upgrade/important-upgrade-notes.html
+
+  - version: "11.7.3"
+    breaking: true
+    actions:
+      - "From 10.11.17 or later, do not upgrade to anything between 11.0 and 11.7.2 (database migration numbering bug). Go directly to 11.7.3 or later."
+    source: https://docs.mattermost.com/administration-guide/upgrade/important-upgrade-notes.html
+
+  - version: "11.9.0"
+    breaking: true
+    actions:
+      - "OAuth Dynamic Client Registration redirect URI patterns are now matched per URL component. Add a second pattern with `?**` (e.g. `https://*.example.com/**?**`) to keep matching URIs with a query string."
+    source: https://docs.mattermost.com/administration-guide/upgrade/important-upgrade-notes.html
+
+notes:
+  - text: "The 10.11 Extended Support Release reached end of life on 15 August 2026: upgrade to 11.7 or later. Use the version filter on the upgrade notes page to see every note between your version and the target."
+    source: https://docs.mattermost.com/administration-guide/upgrade/important-upgrade-notes.html

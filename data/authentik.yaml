@@ -1,0 +1,121 @@
+id: authentik
+name: authentik
+homepage: https://goauthentik.io
+images:
+  - ghcr.io/goauthentik/server
+  - authentik/server
+  - beryju/authentik
+
+# Each release only upgrades from the latest patch of the previous release line, so every entry has a requires.
+releases:
+  - version: "2024.2.0"
+    breaking: true
+    requires: "2023.10.0"
+    actions:
+      - "Tenants are renamed to brands: change blueprints from `authentik_tenants.tenant` to `authentik_brands.brand`, and set event retention again under System settings if you changed it."
+      - "OAuth2 applications that need a refresh token must now request the `offline_access` scope."
+      - "With a custom PostgreSQL, the authentik user must be allowed to create schemas."
+    source: https://docs.goauthentik.io/releases/2024.2
+
+  - version: "2024.4.0"
+    breaking: false
+    requires: "2024.2.0"
+    actions:
+      - "`AUTHENTIK_DEFAULT_TOKEN_LENGTH` moves to the Admin interface. It is migrated automatically; remove it from `.env` afterwards."
+    source: https://docs.goauthentik.io/releases/2024.4
+
+  - version: "2024.6.0"
+    breaking: true
+    requires: "2024.4.0"
+    actions:
+      - "PostgreSQL 14 or later is required. The Compose file now ships PostgreSQL 16: upgrade the database first."
+      - "`context[\"geoip\"]` and `context[\"asn\"]` in expression policies are now dictionaries. Use dictionary access."
+    source: https://docs.goauthentik.io/releases/2024.6
+
+  - version: "2024.8.0"
+    breaking: true
+    requires: "2024.6.0"
+    actions:
+      - "LDAP property mappings use a new format. Existing ones are converted automatically; review custom mappings."
+      - "OAuth and SAML sources now sync groups by default. Add a property mapping returning `{\"groups\": []}` to turn it off."
+    source: https://docs.goauthentik.io/releases/2024.8
+
+  - version: "2024.10.0"
+    breaking: false
+    requires: "2024.8.0"
+    actions:
+      - "No breaking changes, but upgrade from the latest 2024.8.x."
+    source: https://docs.goauthentik.io/releases/2024.10
+
+  - version: "2024.12.0"
+    breaking: true
+    requires: "2024.10.0"
+    actions:
+      - "`AUTHENTIK_POSTGRESQL__USE_PGBOUNCER` and `USE_PGPOOL` are deprecated. Behind PgBouncer or PgPool, set `AUTHENTIK_POSTGRESQL__DISABLE_SERVER_SIDE_CURSORS=true`."
+      - "Impersonation now requires a reason (can be turned off in System > Settings)."
+    source: https://docs.goauthentik.io/releases/2024.12
+
+  - version: "2025.2.0"
+    breaking: true
+    requires: "2024.12.0"
+    actions:
+      - "The `:latest` image tag is frozen at 2025.2. Pin a version tag such as `:2025.2` in compose."
+    source: https://docs.goauthentik.io/releases/2025.2
+
+  - version: "2025.4.0"
+    breaking: true
+    requires: "2025.2.0"
+    actions:
+      - "Sessions move from the cache to the database. On busy instances, requests to old instances fail to authenticate once the upgrade starts: plan a short downtime."
+      - "Reputation scores are now capped between -5 and 5 by default. Adjust custom policies or the limits."
+    source: https://docs.goauthentik.io/releases/2025.4
+
+  - version: "2025.6.0"
+    breaking: false
+    requires: "2025.4.0"
+    actions:
+      - "Helm users: the PostgreSQL image is no longer pinned and goes from 15 to 17. Follow the PostgreSQL upgrade instructions."
+    source: https://docs.goauthentik.io/releases/2025.6
+
+  - version: "2025.8.0"
+    breaking: true
+    requires: "2025.6.0"
+    actions:
+      - "Background tasks use a new engine with no seamless migration. On busy instances, upgrade the server first, wait until the old worker's Celery queues are empty, then upgrade the worker."
+      - "`beryju/authentik` images are no longer updated. Switch to `ghcr.io/goauthentik/server` or `authentik/server`."
+    source: https://docs.goauthentik.io/releases/2025.8
+
+  - version: "2025.10.0"
+    breaking: true
+    requires: "2025.8.0"
+    actions:
+      - "Redis is no longer used. Remove Redis settings; expect about 50% more PostgreSQL connections."
+      - "Default scope mappings no longer set `email_verified` to true. Add a custom email scope mapping if an application needs it."
+    source: https://docs.goauthentik.io/releases/2025.10
+
+  - version: "2025.12.0"
+    breaking: true
+    requires: "2025.10.0"
+    actions:
+      - "Make group names unique before upgrading: the migration fails on duplicates."
+      - "Local file storage now expects a mount at `/data`: move the `/media` mount to `/data/media`. Files are served from `/files` instead of `/media`; update reverse proxy rules."
+    source: https://docs.goauthentik.io/releases/2025.12
+
+  - version: "2026.2.0"
+    breaking: true
+    requires: "2025.12.0"
+    actions:
+      - "SCIM providers now filter users by the application's policies and can be limited to selected groups. Check what gets synced."
+      - "`User.ak_groups` is deprecated in policies and property mappings; use `User.groups`."
+    source: https://docs.goauthentik.io/releases/2026.2
+
+  - version: "2026.8.0"
+    breaking: true
+    actions:
+      - "Forwarded headers are only trusted from `AUTHENTIK_LISTEN__TRUSTED_PROXY_CIDRS`. Add your reverse proxy's network there before upgrading, or HTTPS requests are seen as HTTP."
+      - "`hash_password` no longer takes the password as an argument; it reads it from a prompt or stdin."
+    source: https://docs.goauthentik.io/releases/2026.8
+
+notes:
+  - text: "Upgrade one release line at a time, to the latest patch of each (2025.2.x, then 2025.4.x, then 2025.6.x). Downgrading is not supported: back up PostgreSQL first, and upgrade outposts at the same time."
+    source: https://docs.goauthentik.io/docs/install-config/upgrade

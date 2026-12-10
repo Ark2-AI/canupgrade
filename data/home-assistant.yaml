@@ -1,0 +1,18 @@
+id: home-assistant
+name: Home Assistant (Container)
+homepage: https://www.home-assistant.io
+images:
+  - ghcr.io/home-assistant/home-assistant
+  - homeassistant/home-assistant
+
+releases:
+  - version: "2025.12.0"
+    breaking: true
+    actions:
+      - "No containers are built for the 32-bit architectures i386, armhf and armv7 from this release on. Move to a 64-bit (amd64 or aarch64) system before upgrading."
+      - "The Core (Python venv) and Supervised installation methods are no longer supported. Move to Home Assistant OS or Container."
+    source: https://www.home-assistant.io/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/
+
+notes:
+  - text: "From 2025.6, systems affected by the 2025.12 deprecations show a notification after updating that explains how to migrate."
+    source: https://www.home-assistant.io/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/

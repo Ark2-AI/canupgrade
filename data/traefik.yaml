@@ -1,0 +1,37 @@
+id: traefik
+name: Traefik
+homepage: https://traefik.io
+images:
+  - traefik
+
+releases:
+  - version: "3.0.0"
+    breaking: true
+    actions:
+      - "Review the install configuration changes listed for v3 and update your static configuration (command flags, traefik.yml) before switching the image tag."
+      - "To keep your v2 router rules working, add `core.defaultRuleSyntax: v2` to the install configuration, then migrate routers to the v3 syntax one by one and remove the option at the end."
+      - "Test v3 on a non-production instance first and check the startup logs for errors."
+    source: https://doc.traefik.io/traefik/migrate/v2-to-v3/
+
+  - version: "3.7.17"
+    breaking: true
+    actions:
+      - "The `tlsrsakex`, `tls10server` and `tls3des` GODEBUG settings no longer have any effect. If you relied on them, enable the old ciphers or TLS versions with `cipherSuites` and `minVersion` in the TLS options or ServersTransport instead."
+      - "Requests carrying more than 500 header values are now rejected with 431. Raise the limit with the `maxHeaderValueCount` entry point option if needed."
+    source: https://doc.traefik.io/traefik/migrate/v3/
+
+  - version: "3.7.18"
+    breaking: true
+    actions:
+      - "The BasicAuth middleware now rejects passwords longer than 1024 bytes. Users with longer passwords must change them."
+    source: https://doc.traefik.io/traefik/migrate/v3/
+
+  - version: "3.7.21"
+    breaking: true
+    actions:
+      - "The file provider no longer ignores a `clientAuth.caFiles` or `rootCAs` entry that exists but cannot be read. Fix the path or permissions, or the TLS option and its routers fail."
+    source: https://doc.traefik.io/traefik/migrate/v3/
+
+notes:
+  - text: "Every v3 release that needs a change is listed on the v3 migration page. Read the sections between your version and the target before upgrading."
+    source: https://doc.traefik.io/traefik/migrate/v3/
