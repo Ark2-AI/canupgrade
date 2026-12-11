@@ -1,6 +1,9 @@
 id: seafile
 name: Seafile
 homepage: https://www.seafile.com
+upstream:
+  - https://manual.seafile.com/latest/changelog/server-changelog/
+  - https://manual.seafile.com/latest/upgrade/upgrade_docker/
 images:
   - seafileltd/seafile-mc
   - seafileltd/seafile-pro-mc

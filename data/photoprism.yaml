@@ -1,6 +1,9 @@
 id: photoprism
 name: PhotoPrism
 homepage: https://www.photoprism.app
+upstream:
+  - https://github.com/photoprism/photoprism
+  - https://docs.photoprism.app/release-notes/
 images:
   - photoprism/photoprism
 

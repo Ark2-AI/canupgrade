@@ -1,6 +1,8 @@
 id: jellyfin
 name: Jellyfin
 homepage: https://jellyfin.org
+upstream:
+  - https://github.com/jellyfin/jellyfin
 images:
   - jellyfin/jellyfin
   - lscr.io/linuxserver/jellyfin

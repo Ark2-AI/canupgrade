@@ -1,6 +1,9 @@
 id: postgres
 name: PostgreSQL (official Docker image)
 homepage: https://www.postgresql.org
+upstream:
+  - https://www.postgresql.org/docs/release/
+  - https://hub.docker.com/_/postgres
 images:
   - postgres
 

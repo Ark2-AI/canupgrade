@@ -1,6 +1,9 @@
 id: grafana
 name: Grafana
 homepage: https://grafana.com/oss/grafana/
+upstream:
+  - https://github.com/grafana/grafana
+  - https://grafana.com/docs/grafana/latest/upgrade-guide/
 images:
   - grafana/grafana
   - grafana/grafana-oss

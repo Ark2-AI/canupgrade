@@ -1,6 +1,9 @@
 id: pihole
 name: Pi-hole (Docker image)
 homepage: https://pi-hole.net
+upstream:
+  - https://github.com/pi-hole/docker-pi-hole
+  - https://github.com/pi-hole/FTL
 images:
   - pihole/pihole
 

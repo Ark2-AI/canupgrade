@@ -1,6 +1,9 @@
 id: gitlab
 name: GitLab
 homepage: https://about.gitlab.com
+upstream:
+  - https://docs.gitlab.com/update/upgrade_paths/
+  - https://docs.gitlab.com/update/versions/
 images:
   - gitlab/gitlab-ce
   - gitlab/gitlab-ee

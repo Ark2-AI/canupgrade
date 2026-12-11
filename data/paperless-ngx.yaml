@@ -1,6 +1,8 @@
 id: paperless-ngx
 name: Paperless-ngx
 homepage: https://docs.paperless-ngx.com
+upstream:
+  - https://github.com/paperless-ngx/paperless-ngx
 images:
   - ghcr.io/paperless-ngx/paperless-ngx
 

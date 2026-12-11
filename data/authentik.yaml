@@ -1,6 +1,9 @@
 id: authentik
 name: authentik
 homepage: https://goauthentik.io
+upstream:
+  - https://github.com/goauthentik/authentik
+  - https://docs.goauthentik.io/docs/install-config/upgrade
 images:
   - ghcr.io/goauthentik/server
   - authentik/server

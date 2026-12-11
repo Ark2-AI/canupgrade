@@ -1,6 +1,9 @@
 id: forgejo
 name: Forgejo
 homepage: https://forgejo.org
+upstream:
+  - https://codeberg.org/api/v1/repos/forgejo/forgejo/releases?limit=30
+  - https://forgejo.org/docs/latest/admin/upgrade/
 images:
   - codeberg.org/forgejo/forgejo
 

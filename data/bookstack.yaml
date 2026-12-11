@@ -1,6 +1,9 @@
 id: bookstack
 name: BookStack
 homepage: https://www.bookstackapp.com
+upstream:
+  - https://github.com/BookStackApp/BookStack
+  - https://www.bookstackapp.com/docs/admin/updates/
 images:
   - lscr.io/linuxserver/bookstack
   - linuxserver/bookstack

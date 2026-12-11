@@ -1,6 +1,9 @@
 id: mattermost
 name: Mattermost
 homepage: https://mattermost.com
+upstream:
+  - https://github.com/mattermost/mattermost
+  - https://docs.mattermost.com/administration-guide/upgrade/important-upgrade-notes.html
 images:
   - mattermost/mattermost-team-edition
   - mattermost/mattermost-enterprise-edition

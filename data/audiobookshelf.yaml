@@ -1,6 +1,8 @@
 id: audiobookshelf
 name: Audiobookshelf
 homepage: https://www.audiobookshelf.org
+upstream:
+  - https://github.com/advplyr/audiobookshelf
 images:
   - ghcr.io/advplyr/audiobookshelf
   - advplyr/audiobookshelf

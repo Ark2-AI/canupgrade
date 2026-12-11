@@ -1,6 +1,8 @@
 id: mealie
 name: Mealie
 homepage: https://mealie.io
+upstream:
+  - https://github.com/mealie-recipes/mealie
 images:
   - ghcr.io/mealie-recipes/mealie
   - hkotel/mealie

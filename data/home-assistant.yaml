@@ -1,6 +1,9 @@
 id: home-assistant
 name: Home Assistant (Container)
 homepage: https://www.home-assistant.io
+upstream:
+  - https://github.com/home-assistant/core
+  - https://www.home-assistant.io/blog/categories/release-notes/
 images:
   - ghcr.io/home-assistant/home-assistant
   - homeassistant/home-assistant

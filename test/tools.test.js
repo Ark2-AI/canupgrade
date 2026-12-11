@@ -9,6 +9,7 @@ import { loadAll } from '../src/db.js';
 import { findByImage, interpolate, scanCompose } from '../src/compose.js';
 import { createHandler } from '../src/mcp.js';
 import { build } from '../scripts/build.js';
+import { githubRepo, htmlToText, parseCandidates } from '../scripts/fetch-upstream.js';
 
 const { apps } = loadAll();
 const bin = name => fileURLToPath(new URL(`../${name}`, import.meta.url));
@@ -93,4 +94,14 @@ test('site build', () => {
   assert.match(read('robots.txt'), /Sitemap: https:\/\/example\.org\/canupgrade\/sitemap\.xml/);
   assert.ok(existsSync(new URL('js/plan.js', out)));
   assert.equal(JSON.parse(read('api/immich.json')).id, 'immich');
+});
+
+test('upstream note helpers', () => {
+  assert.equal(githubRepo('https://github.com/immich-app/immich'), 'immich-app/immich');
+  assert.equal(githubRepo('https://github.com/immich-app/immich/releases'), null);
+  assert.equal(githubRepo('https://docs.gitlab.com/update/'), null);
+  assert.equal(htmlToText('<nav>menu</nav><h2>Breaking</h2><ul><li>Set A &amp; B</li></ul><script>x()</script>'), '### Breaking\n- Set A & B');
+  assert.deepEqual(parseCandidates('# comment\nlinkwarden https://github.com/linkwarden/linkwarden https://docs.linkwarden.app\n\n'),
+    [{ id: 'linkwarden', name: 'linkwarden', upstream: ['https://github.com/linkwarden/linkwarden', 'https://docs.linkwarden.app'] }]);
+  for (const app of Object.values(loadAll().apps)) assert.ok(app.upstream?.length, `${app.id} has no upstream URLs`);
 });

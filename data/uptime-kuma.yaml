@@ -1,6 +1,8 @@
 id: uptime-kuma
 name: Uptime Kuma
 homepage: https://uptime.kuma.pet
+upstream:
+  - https://github.com/louislam/uptime-kuma
 images:
   - louislam/uptime-kuma
 

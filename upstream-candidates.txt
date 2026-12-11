@@ -1,0 +1,2 @@
+# One line per app waiting to be added: <id> <url> [<url>...]
+# A URL is a GitHub repo (its releases are fetched) or an official release notes page.

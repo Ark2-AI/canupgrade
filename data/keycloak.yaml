@@ -1,6 +1,9 @@
 id: keycloak
 name: Keycloak
 homepage: https://www.keycloak.org
+upstream:
+  - https://github.com/keycloak/keycloak
+  - https://www.keycloak.org/docs/latest/upgrading/index.html
 images:
   - quay.io/keycloak/keycloak
 

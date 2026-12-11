@@ -1,6 +1,9 @@
 id: plausible
 name: Plausible Community Edition
 homepage: https://plausible.io/self-hosted-web-analytics
+upstream:
+  - https://github.com/plausible/analytics
+  - https://github.com/plausible/community-edition
 images:
   - ghcr.io/plausible/community-edition
   - plausible/analytics

@@ -1,6 +1,8 @@
 id: mastodon
 name: Mastodon
 homepage: https://joinmastodon.org
+upstream:
+  - https://github.com/mastodon/mastodon
 images:
   - ghcr.io/mastodon/mastodon
   - tootsuite/mastodon

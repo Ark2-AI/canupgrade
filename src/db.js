@@ -17,6 +17,8 @@ export function validate(app, file) {
   need(typeof app.name === 'string' && app.name, 'name is missing');
   need(isUrl(app.homepage), 'homepage must be an https URL');
   need(isList(app.images, i => typeof i === 'string'), 'images must be a list of Docker image names');
+  need(app.upstream === undefined || isList(app.upstream, isUrl), 'upstream must be a list of https URLs (GitHub repo or release notes page)');
+  need(app.checked === undefined || (typeof app.checked === 'string' && parseVersion(app.checked)), 'checked must be a quoted version');
 
   (app.releases ?? []).forEach((r, i) => {
     const at = `releases[${i}]`;

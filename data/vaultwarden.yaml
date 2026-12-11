@@ -1,6 +1,8 @@
 id: vaultwarden
 name: Vaultwarden
 homepage: https://github.com/dani-garcia/vaultwarden
+upstream:
+  - https://github.com/dani-garcia/vaultwarden
 images:
   - vaultwarden/server
 

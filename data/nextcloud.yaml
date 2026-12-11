@@ -1,6 +1,9 @@
 id: nextcloud
 name: Nextcloud
 homepage: https://nextcloud.com
+upstream:
+  - https://github.com/nextcloud/server
+  - https://docs.nextcloud.com/server/latest/admin_manual/maintenance/upgrade.html
 images:
   - nextcloud
 

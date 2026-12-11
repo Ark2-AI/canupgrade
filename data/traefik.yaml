@@ -1,6 +1,9 @@
 id: traefik
 name: Traefik
 homepage: https://traefik.io
+upstream:
+  - https://github.com/traefik/traefik
+  - https://doc.traefik.io/traefik/migrate/v3/
 images:
   - traefik
 

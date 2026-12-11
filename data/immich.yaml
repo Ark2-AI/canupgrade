@@ -1,6 +1,8 @@
 id: immich
 name: Immich
 homepage: https://immich.app
+upstream:
+  - https://github.com/immich-app/immich
 images:
   - ghcr.io/immich-app/immich-server
 

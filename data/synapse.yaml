@@ -1,6 +1,9 @@
 id: synapse
 name: Matrix Synapse
 homepage: https://element-hq.github.io/synapse/
+upstream:
+  - https://github.com/element-hq/synapse
+  - https://element-hq.github.io/synapse/latest/upgrade.html
 images:
   - matrixdotorg/synapse
   - ghcr.io/element-hq/synapse

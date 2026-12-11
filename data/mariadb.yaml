@@ -1,6 +1,9 @@
 id: mariadb
 name: MariaDB (official Docker image)
 homepage: https://mariadb.org
+upstream:
+  - https://mariadb.com/docs/release-notes/community-server
+  - https://hub.docker.com/_/mariadb
 images:
   - mariadb
 

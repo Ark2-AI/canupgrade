@@ -1,6 +1,8 @@
 id: authelia
 name: Authelia
 homepage: https://www.authelia.com
+upstream:
+  - https://github.com/authelia/authelia
 images:
   - authelia/authelia
   - ghcr.io/authelia/authelia
