@@ -1,0 +1,22 @@
+id: audiobookshelf
+name: Audiobookshelf
+homepage: https://www.audiobookshelf.org
+images:
+  - ghcr.io/advplyr/audiobookshelf
+  - advplyr/audiobookshelf
+
+releases:
+  - version: "2.36.0"
+    breaking: false
+    actions:
+      - "Changing a user's password now logs that user out of all sessions. Warn users before you reset passwords."
+      - "If you need a different refresh token grace period (now 10 minutes by default), set the `REFRESH_TOKEN_GRACE_PERIOD` env variable."
+    source: https://github.com/advplyr/audiobookshelf/releases/tag/v2.36.0
+
+  - version: "2.37.2"
+    breaking: false
+    actions:
+      - "If you set `ROUTER_BASE_PATH`, check its value: it is now normalized to have a leading slash and no trailing slash."
+    source: https://github.com/advplyr/audiobookshelf/releases/tag/v2.37.2
+
+checked: "2.38.0"

@@ -1,0 +1,27 @@
+id: authelia
+name: Authelia
+homepage: https://www.authelia.com
+images:
+  - authelia/authelia
+  - ghcr.io/authelia/authelia
+
+releases:
+  - version: "4.38.0"
+    breaking: true
+    actions:
+      - "Move `session.domain` and the top-level `default_redirection_url` into a `session.cookies` list (each entry has `domain`, `authelia_url` and `default_redirection_url`), and rename `session.remember_me_duration` to `session.remember_me`. Do this together with the new proxy endpoints."
+      - "Switch your reverse proxy from `/api/verify` to `/api/authz/forward-auth` (Traefik, Caddy, HAProxy), `/api/authz/auth-request` (NGINX) or `/api/authz/ext-authz` (Envoy). The old endpoint still works but gets no new features."
+      - "Replace `identity_providers.oidc.issuer_private_key` and `issuer_certificate_chain` with a `identity_providers.oidc.jwks` list of `key` and `certificate_chain` entries."
+      - "Set `token_endpoint_auth_method` explicitly on every OIDC client that does not use `client_secret_basic`, or it may stop working."
+      - "Combine `server.host`, `server.port` and `server.path` into `server.address`, for example `tcp://0.0.0.0:9091/authelia`."
+    source: https://www.authelia.com/blog/4.38-release-notes/
+
+  - version: "4.39.0"
+    breaking: true
+    actions:
+      - "OIDC ID tokens now only carry the standard default claims. If your clients relied on extra claims, restore them with `claims_policies`."
+      - "The container image is now glibc based with no package manager, and its `VOLUME` directive is removed. Map your config and data directories explicitly in your compose file."
+      - "Several endpoints are now rate limited and return HTTP 429. If you run your own rate limiter in a high availability setup, consider disabling the built-in limits."
+    source: https://www.authelia.com/blog/4.39-release-notes/
+
+checked: "4.39.0"
