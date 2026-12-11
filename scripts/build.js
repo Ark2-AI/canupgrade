@@ -29,12 +29,13 @@ export function build(out = new URL('public/', ROOT), siteUrl = process.env.SITE
   write('api/apps.json', JSON.stringify(list.map(({ id, name, homepage, images }) => ({ id, name, homepage, images })), null, 2));
   for (const app of list) {
     write(`api/${app.id}.json`, JSON.stringify(app, null, 2));
-    write(`apps/${app.id}.html`, appPage(app, abs));
+    write(`apps/${app.id}.html`, appPage(app, abs, base));
   }
 
   const index = readFileSync(new URL('index.html', out), 'utf8')
     .replace('<!--OPTIONS-->', list.map(a => `<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('\n          '))
     .replace('<!--ROWS-->', list.map(a => `<tr><td><a href="apps/${esc(a.id)}.html">${esc(a.name)}</a></td><td class="num">${a.releases.length}</td><td>${esc(summary(a))}</td></tr>`).join('\n        '))
+    .replace('<!--CANONICAL-->', base ? `<link rel="canonical" href="${esc(abs(''))}">` : '')
     .replace('<!--JSONLD-->', jsonLd({
       '@context': 'https://schema.org',
       '@type': 'Dataset',
@@ -67,7 +68,7 @@ function summary(app) {
   return parts.join(', ');
 }
 
-function appPage(app, abs) {
+function appPage(app, abs, base) {
   const title = `Upgrading ${app.name}: breaking changes and required versions`;
   const rows = [...app.releases].reverse().map(r => `
       <tr id="v${esc(r.version)}">
@@ -87,7 +88,7 @@ function appPage(app, abs) {
   <title>${esc(title)} · canupgrade</title>
   <meta name="description" content="${esc(`What to do before upgrading ${app.name}: ${summary(app) || 'known breaking releases'}, with links to every upstream release note.`)}">
   <link rel="stylesheet" href="../style.css">
-  ${jsonLd({
+  ${base ? `<link rel="canonical" href="${esc(abs(`apps/${app.id}.html`))}">\n  ` : ''}${jsonLd({
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
     headline: title,

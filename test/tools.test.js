@@ -114,3 +114,13 @@ test('cli: --version and unknown options', () => {
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /unknown option "--jsno"/);
 });
+
+test('site build: canonical links only with a site URL', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'cu-site-'));
+  build(pathToFileURL(dir + '/'), 'https://example.org/canupgrade');
+  assert.match(readFileSync(join(dir, 'index.html'), 'utf8'), /<link rel="canonical" href="https:\/\/example\.org\/canupgrade\/">/);
+  assert.match(readFileSync(join(dir, 'apps/immich.html'), 'utf8'), /rel="canonical" href="https:\/\/example\.org\/canupgrade\/apps\/immich\.html"/);
+  const plain = mkdtempSync(join(tmpdir(), 'cu-site-'));
+  build(pathToFileURL(plain + '/'), '');
+  assert.doesNotMatch(readFileSync(join(plain, 'index.html'), 'utf8'), /canonical|CANONICAL/);
+});
