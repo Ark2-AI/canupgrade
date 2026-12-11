@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { loadAll } from '../src/db.js';
 import { latest, plan } from '../src/plan.js';
 import { findByImage, scanCompose } from '../src/compose.js';
@@ -11,13 +11,21 @@ const HELP = `Usage:
   canupgrade list                  apps in the database
 
 Options:
-  --json   machine-readable output
+  --json      machine-readable output
+  --version   print the version
 
 Exit codes: 0 nothing known to break, 2 manual steps needed, 1 error.`;
 
 const args = process.argv.slice(2);
 const json = args.includes('--json');
 const [cmd, ...rest] = args.filter(a => a !== '--json');
+
+if (args.includes('--version') || args.includes('-v')) {
+  console.log(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version);
+  process.exit(0);
+}
+const unknown = args.find(a => a.startsWith('-') && !['--json', '-h', '--help'].includes(a));
+if (unknown) fail(`unknown option "${unknown}". Run \`canupgrade --help\` for the list.`);
 
 const { apps, errors } = loadAll();
 if (errors.length) fail(`the bundled data is invalid:\n${errors.join('\n')}`);

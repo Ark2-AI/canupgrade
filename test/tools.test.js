@@ -105,3 +105,12 @@ test('upstream note helpers', () => {
     [{ id: 'linkwarden', name: 'linkwarden', upstream: ['https://github.com/linkwarden/linkwarden', 'https://docs.linkwarden.app'] }]);
   for (const app of Object.values(loadAll().apps)) assert.ok(app.upstream?.length, `${app.id} has no upstream URLs`);
 });
+
+test('cli: --version and unknown options', () => {
+  const pkg = JSON.parse(readFileSync(bin('package.json'), 'utf8'));
+  const v = spawnSync(process.execPath, [bin('bin/canupgrade.js'), '--version'], { encoding: 'utf8' });
+  assert.equal(v.stdout.trim(), pkg.version);
+  const bad = spawnSync(process.execPath, [bin('bin/canupgrade.js'), '--jsno', 'immich', '1.0.0'], { encoding: 'utf8' });
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr, /unknown option "--jsno"/);
+});
