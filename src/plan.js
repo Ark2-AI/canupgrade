@@ -6,7 +6,8 @@ export function latest(app) {
   return app.releases?.length ? app.releases[app.releases.length - 1].version : null;
 }
 
-export function plan(app, from, to = latest(app)) {
+export function plan(app, from, to) {
+  to = to === undefined || to === null || String(to).trim() === '' ? latest(app) : to;
   if (!parse(from)) throw new Error(`"${from}" does not look like a version (expected something like 1.2.3)`);
   if (to == null) throw new Error(`no release data for ${app.name} yet, give a target version`);
   if (!parse(to)) throw new Error(`"${to}" does not look like a version (expected something like 1.2.3)`);

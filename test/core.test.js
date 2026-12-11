@@ -64,3 +64,9 @@ test('postgres: major upgrades need a migration', () => {
 test('bad versions are rejected', () => {
   assert.throws(() => plan(apps.immich, 'latest', '3.0.0'), /does not look like a version/);
 });
+
+test('an empty target means the newest known version', () => {
+  assert.equal(plan(apps.immich, '1.100.0', '').to, '3.0.0');
+  assert.equal(plan(apps.immich, '1.100.0', '  ').to, '3.0.0');
+  assert.equal(plan(apps.immich, '1.100.0', null).to, '3.0.0');
+});
