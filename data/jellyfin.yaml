@@ -3,6 +3,7 @@ name: Jellyfin
 homepage: https://jellyfin.org
 upstream:
   - https://github.com/jellyfin/jellyfin
+checked: "12.4"
 images:
   - jellyfin/jellyfin
   - lscr.io/linuxserver/jellyfin

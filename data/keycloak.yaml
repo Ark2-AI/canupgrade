@@ -4,6 +4,7 @@ homepage: https://www.keycloak.org
 upstream:
   - https://github.com/keycloak/keycloak
   - https://www.keycloak.org/docs/latest/upgrading/index.html
+checked: "26.8.2"
 images:
   - quay.io/keycloak/keycloak
 

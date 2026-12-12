@@ -3,6 +3,7 @@ name: Vaultwarden
 homepage: https://github.com/dani-garcia/vaultwarden
 upstream:
   - https://github.com/dani-garcia/vaultwarden
+checked: "1.37.5"
 images:
   - vaultwarden/server
 

@@ -4,6 +4,7 @@ homepage: https://n8n.io
 upstream:
   - https://github.com/n8n-io/n8n
   - https://docs.n8n.io/release-notes/
+checked: "3.5.6"
 images:
   - n8nio/n8n
   - docker.n8n.io/n8nio/n8n

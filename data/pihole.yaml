@@ -4,6 +4,7 @@ homepage: https://pi-hole.net
 upstream:
   - https://github.com/pi-hole/docker-pi-hole
   - https://github.com/pi-hole/FTL
+checked: "2026.11.0"
 images:
   - pihole/pihole
 
