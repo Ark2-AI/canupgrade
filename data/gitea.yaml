@@ -12,3 +12,5 @@ notes:
     source: https://docs.gitea.com/installation/upgrade-from-gitea
   - text: "Clear the configuration warnings shown in Site Administration before upgrading. Gitea may refuse to start in the next version if they are left."
     source: https://docs.gitea.com/installation/upgrade-from-gitea
+
+checked: "28.4.0"

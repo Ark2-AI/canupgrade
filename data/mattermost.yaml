@@ -45,3 +45,5 @@ releases:
 notes:
   - text: "The 10.11 Extended Support Release reached end of life on 15 August 2026: upgrade to 11.7 or later. Use the version filter on the upgrade notes page to see every note between your version and the target."
     source: https://docs.mattermost.com/administration-guide/upgrade/important-upgrade-notes.html
+
+checked: "12.1.1"

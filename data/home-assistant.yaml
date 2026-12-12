@@ -16,6 +16,20 @@ releases:
       - "The Core (Python venv) and Supervised installation methods are no longer supported. Move to Home Assistant OS or Container."
     source: https://www.home-assistant.io/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/
 
+  - version: "2026.12.0"
+    breaking: true
+    actions:
+      - "Go straight to 2026.12.2 or later: 2026.12.2 fixes critical security vulnerabilities (the orjson JSON library was replaced by a patched fork)."
+      - "The Fitbit and Crownstone integrations are removed. For Fitbit, set up the Google Health integration and delete the old Fitbit entries."
+      - "If you use the Matter Hub community app, update it to 2.1.0 or newer; older versions can no longer be opened from the sidebar. App developers should switch from `X-Ingress-Path` to `X-Forwarded-Prefix`."
+      - "The `supervisor/api` websocket command now needs an administrator user. Custom clients that call it as a non-admin must use the ingress commands instead."
+      - "Database URLs for the recorder and SQL integration are now URL-decoded: write a literal `%` in the database name or file path as `%25`."
+      - "Portainer disk space sensors are disabled by default, including on existing installs. Re-enable the ones you need."
+      - "Several integrations changed entity states or attributes (AccuWeather, Bitcoin, Météo-France, Matter, HomeKit Device, Overkiz, Tuya and others). Read the backward-incompatible changes list and update automations and templates that use them."
+    source: https://www.home-assistant.io/blog/2026/12/02/release-202612/
+
 notes:
   - text: "From 2025.6, systems affected by the 2025.12 deprecations show a notification after updating that explains how to migrate."
     source: https://www.home-assistant.io/blog/2025/05/22/deprecating-core-and-supervised-installation-methods-and-32-bit-systems/
+
+checked: "2026.12.2"

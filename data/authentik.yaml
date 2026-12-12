@@ -119,6 +119,21 @@ releases:
       - "`hash_password` no longer takes the password as an argument; it reads it from a prompt or stdin."
     source: https://docs.goauthentik.io/releases/2026.8
 
+  - version: "2026.11.0"
+    breaking: true
+    actions:
+      - "Before upgrading, open System > Settings and make sure Base URL is set. It is now required: if it is empty authentik fills it from `AUTHENTIK_WEB__BASE_URL` or the embedded outpost host, and otherwise refuses to start. Automated installs must set `AUTHENTIK_WEB__BASE_URL`."
+      - "Multi-tenancy is removed. If the database still has extra tenant schemas the upgrade stops before any migration: move each tenant into its own instance and drop its schema, or set `AUTHENTIK_TENANTS__ACKNOWLEDGE_REMOVAL=true` to upgrade now."
+      - "RAC endpoints become devices. Reassign object permissions, move per-endpoint settings to provider-level property mappings, update manually configured launch URLs (they now include the protocol) and switch blueprints and API clients from `/rac/endpoints/` to `/rac/devices/`."
+      - "Property mappings for sources, OAuth2 scopes and the SCIM, RAC, Google Workspace and Entra ID providers must return a dictionary or `None`, or logins and syncs fail. Entra ID group keys in `info[\"raw_groups\"]` are now snake_case."
+      - "SAML sources now require the assertion audience to match the source entity ID, and SAML providers with a verification certificate require signed logout requests and responses. Check your identity providers and service providers."
+      - "Members of the default Read-only role gain access to the Admin interface. Review the role members first."
+      - "The server image ships DB-IP GeoIP databases; custom MaxMind files mounted in `/geoip` keep working under their old names."
+      - "Expressions that change a password must use `PasswordDevice.set_password(user, password)`; `user.set_password()` now raises an error. `GET /core/applications/` no longer evaluates policies: use `/core/applications/@accessible/`."
+    source: https://docs.goauthentik.io/releases/2026.11
+
 notes:
   - text: "Upgrade one release line at a time, to the latest patch of each (2025.2.x, then 2025.4.x, then 2025.6.x). Downgrading is not supported: back up PostgreSQL first, and upgrade outposts at the same time."
     source: https://docs.goauthentik.io/docs/install-config/upgrade
+
+checked: "2026.11.0"

@@ -32,3 +32,12 @@ releases:
       - "Go straight to 3.0.1, which fixes a bug in 3.0.0."
       - "Change the ClickHouse image to `clickhouse/clickhouse-server:24.12-alpine` and add `CLICKHOUSE_SKIP_USER_SETUP=1` to its environment."
     source: https://github.com/plausible/analytics/releases/tag/v3.0.0
+
+  - version: "3.2.2"
+    breaking: true
+    actions:
+      - "Update as soon as possible: this release fixes a remote code execution flaw in the Plugins API that affects v2.1.0 up to v3.2.1."
+      - "Pagination cursors from older versions stop working. API clients must restart pagination from the first page."
+    source: https://github.com/plausible/analytics/releases/tag/v3.2.2
+
+checked: "3.2.2"

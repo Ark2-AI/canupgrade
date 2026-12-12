@@ -49,3 +49,11 @@ releases:
       - "Advanced database settings were reorganised. Review database-related environment variables against the docs."
       - "OCR control is now separate from archive file control. Check your OCR settings, and drop pyzbar as barcode reader."
     source: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.0.0
+
+  - version: "3.5.0"
+    breaking: false
+    actions:
+      - "Check `PAPERLESS_ALLOWED_HOSTS`: some installs need to adjust it for this release."
+    source: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.5.0
+
+checked: "3.6.0"

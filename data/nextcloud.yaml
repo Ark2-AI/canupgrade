@@ -17,3 +17,5 @@ majors:
 notes:
   - text: "After each major upgrade, let the background migrations finish (run cron.php two or three times) before the next jump."
     source: https://docs.nextcloud.com/server/latest/admin_manual/maintenance/upgrade.html
+
+checked: "35.0.4"

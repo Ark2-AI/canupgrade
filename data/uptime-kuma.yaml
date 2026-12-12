@@ -19,3 +19,5 @@ releases:
 notes:
   - text: "Coming from v1, also read the changelogs of 2.0.0-beta.0 to 2.0.0-beta.4."
     source: https://github.com/louislam/uptime-kuma/releases/tag/2.0.0
+
+checked: "2.5.13"

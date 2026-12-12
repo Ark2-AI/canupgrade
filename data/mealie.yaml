@@ -35,6 +35,17 @@ releases:
       - "OIDC logins now require the `email_verified` claim. Configure your identity provider to send it, or set `OIDC_REQUIRES_EMAIL_VERIFICATION=false`."
     source: https://docs.mealie.io/documentation/getting-started/authentication/oidc-v2/
 
+  - version: "3.31.0"
+    breaking: true
+    actions:
+      - "Request bodies are now capped by `MAX_UPLOAD_SIZE_MB` (default 1024). Raise it before uploading larger migrations or backups, or they fail with a 413."
+      - "Password reset links now expire after `PASSWORD_RESET_TOKEN_TIME` hours (default 1)."
+      - "The new `APPRISE_ALLOWED_SCHEMAS` setting limits which notification services notifiers can use. Check that your existing notifiers still work."
+      - "The recipe API no longer returns `cookTime`; the upgrade moves existing values into `performTime`. Update API clients that read it."
+    source: https://github.com/mealie-recipes/mealie/releases/tag/v3.31.0
+
 notes:
   - text: "A backup can be restored into any instance running the same or a newer Mealie version."
     source: https://docs.mealie.io/documentation/getting-started/migrating-to-mealie-v1/
+
+checked: "3.32.0"

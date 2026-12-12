@@ -26,4 +26,4 @@ releases:
       - "Several endpoints are now rate limited and return HTTP 429. If you run your own rate limiter in a high availability setup, consider disabling the built-in limits."
     source: https://www.authelia.com/blog/4.39-release-notes/
 
-checked: "4.39.0"
+checked: "4.39.28"

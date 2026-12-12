@@ -35,6 +35,34 @@ releases:
       - "The file provider no longer ignores a `clientAuth.caFiles` or `rootCAs` entry that exists but cannot be read. Fix the path or permissions, or the TLS option and its routers fail."
     source: https://doc.traefik.io/traefik/migrate/v3/
 
+  - version: "3.8.0"
+    breaking: true
+    actions:
+      - "Kubernetes Gateway API provider: update the Gateway API CRDs to v1.7.0 and add the `listenersets` and `clustertrustbundles` rights to the Traefik RBAC. Manifests still using `gateway.networking.k8s.io/v1alpha2` must move to `v1`."
+      - "Gateway API HTTPS listeners no longer use the default TLS options. A server name served by both a listener and another provider on the same entry point now reports a conflict."
+      - "The Ingress-NGINX provider creates a TLS option per host, so settings of the default TLS option such as `minVersion` or `cipherSuites` no longer apply to those hosts."
+      - "The BasicAuth middleware rejects passwords longer than 1024 bytes with a 401. Users with such passwords must set a shorter one."
+      - "With `sanitizePath` enabled (default), dot-segments that carry path parameters are now resolved: `/foo/..;bar/baz` is forwarded as `/baz`. Check routing rules that relied on the old behaviour."
+      - "Plugin configuration strings of the form `urn:k8s:configmap:<name>:<key>` are replaced by the ConfigMap value, and a missing reference removes the middleware. The `labelSelector` option of the Gateway provider is deprecated in favour of `gatewayClass`, and `peerCertURI` in favour of `peerCertSANs`."
+      - "Apply the updated Kubernetes CRDs from the v3.8 branch if you use the CRD provider."
+    source: https://doc.traefik.io/traefik/migrate/v3/
+
+  - version: "3.8.1"
+    breaking: true
+    actions:
+      - "WASM plugins only access the directories mounted with `settings.mounts`: symbolic links with an absolute target or a target outside the mount are no longer followed. Mount the directory that holds the target as well."
+      - "Traefik now warns when a TLS option sets `curvePreferences` without a post-quantum key exchange. Add one, or remove `curvePreferences` to use the defaults."
+    source: https://doc.traefik.io/traefik/migrate/v3/
+
+  - version: "3.8.2"
+    breaking: false
+    actions:
+      - "To use the new `curvePreferences`, `cipherSuites`, `minVersion` and `maxVersion` fields on `ServersTransport` and `ServersTransportTCP` resources, apply the v3.8 Kubernetes CRDs before upgrading Traefik."
+      - "An HTTP servers transport that sets `minVersion` without `maxVersion` is now applied instead of ignored, so backends that do not support that TLS version are refused. Set `core.strictHTTPServersTransport` to make invalid servers transports fail their routers instead of falling back to default TLS."
+    source: https://doc.traefik.io/traefik/migrate/v3/
+
 notes:
   - text: "Every v3 release that needs a change is listed on the v3 migration page. Read the sections between your version and the target before upgrading."
     source: https://doc.traefik.io/traefik/migrate/v3/
+
+checked: "3.8.2"

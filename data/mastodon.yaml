@@ -41,3 +41,14 @@ releases:
       - "No rolling update from versions earlier than 4.3. Sidekiq was updated: check health checks and monitoring."
       - "Run the database migrations and restart the streaming server."
     source: https://github.com/mastodon/mastodon/releases/tag/v4.5.0
+
+  - version: "5.0.0"
+    breaking: true
+    actions:
+      - "Dependencies changed: Ruby 4.0, Node 24 or newer, Redis 7.2 or newer, PostgreSQL 14 or newer, libvips 8.13 or newer and FFmpeg 5.1 or newer. Ruby 3.3, 3.4 and Node 22 are no longer supported."
+      - "Upgrade to 4.7.6 or later 4.7.x first: zero-downtime migrations to 5.0 are only possible from 4.7, and upstream asks you to read the 4.7.0 notes if you come from an earlier release."
+      - "Recompile assets, restart the streaming server, then run the pre-deployment migrations with `SKIP_POST_DEPLOYMENT_MIGRATIONS=true`, restart all Mastodon processes and run the post-deployment migrations."
+      - "`vapid_key` is removed from the Application REST API entity and the deprecated `tootctl accounts fix-duplicate` command is removed. Relay setup now uses the relay handle instead of an inbox URL."
+    source: https://github.com/mastodon/mastodon/releases/tag/v5.0.0
+
+checked: "5.0.1"

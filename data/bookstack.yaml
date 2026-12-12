@@ -78,3 +78,5 @@ releases:
 notes:
   - text: "Read the version-specific instructions for every release between your version and the target: they also list security fixes."
     source: https://www.bookstackapp.com/docs/admin/updates/
+
+checked: "26.12"

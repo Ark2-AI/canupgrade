@@ -64,3 +64,5 @@ releases:
       - "In .env, change `IMMICH_VERSION=v2` to `IMMICH_VERSION=v3`, then `docker compose pull && docker compose up -d`."
       - "pgvecto.rs support is gone. If you ran Immich before 1.133.0 and never migrated to VectorChord, follow the migration guide linked in the release first."
     source: https://github.com/immich-app/immich/discussions/29439
+
+checked: "3.4.2"

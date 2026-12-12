@@ -18,6 +18,14 @@ releases:
       - "`grafana cli plugins install` now refuses plugins that declare themselves incompatible with your Grafana version."
     source: https://grafana.com/docs/grafana/latest/upgrade-guide/upgrade-v12.0/
 
+  - version: "13.4.0"
+    breaking: true
+    actions:
+      - "The deprecated `alertId` parameter of the annotations query API is removed. Switch API clients and scripts to `alertUID`."
+    source: https://github.com/grafana/grafana/releases/tag/v13.4.0
+
 notes:
   - text: "Back up the configuration file, plugin data and the database before upgrading, and run `grafana cli plugins update-all` afterwards: older plugins can stop working on a new version."
     source: https://grafana.com/docs/grafana/latest/upgrade-guide/upgrade-v12.0/
+
+checked: "13.4.0"
