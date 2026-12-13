@@ -4,6 +4,7 @@ homepage: https://forgejo.org
 upstream:
   - https://codeberg.org/api/v1/repos/forgejo/forgejo/releases?limit=30
   - https://forgejo.org/docs/latest/admin/upgrade/
+checked: "17.0.3"
 images:
   - codeberg.org/forgejo/forgejo
 
@@ -28,6 +29,14 @@ releases:
     actions:
       - "Optional clean-up: the `pulls` directories with migrated pull request patches are no longer used and can be deleted."
     source: https://forgejo.org/docs/latest/admin/upgrade/
+
+  - version: "17.0.3"
+    breaking: true
+    actions:
+      - "If you use reverse-proxy authentication (`[security].ENABLE_REVERSE_PROXY_AUTHENTICATION = true`), set `[security].REVERSE_PROXY_TRUSTED_PROXIES` to the IP or CIDR of your reverse proxy: the setting is now enforced and requests from other addresses will fail to authenticate."
+      - "`*` keeps the old behaviour but gives no protection if the proxy can be bypassed. An unparsable value in `REVERSE_PROXY_TRUSTED_PROXIES` stops the server at startup."
+      - "SSH keys of type `ssh-dss` are no longer supported: replace them with a modern key type."
+    source: https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.3.md
 
 notes:
   - text: "Coming from Gitea: only Gitea up to 1.22 can be migrated, and only to Forgejo 10.0.x. Upgrade from 10.0.x to later Forgejo versions afterwards."

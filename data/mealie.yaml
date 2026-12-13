@@ -48,4 +48,4 @@ notes:
   - text: "A backup can be restored into any instance running the same or a newer Mealie version."
     source: https://docs.mealie.io/documentation/getting-started/migrating-to-mealie-v1/
 
-checked: "3.32.0"
+checked: "3.33.0"
