@@ -21,4 +21,4 @@ releases:
       - "If you set `ROUTER_BASE_PATH`, check its value: it is now normalized to have a leading slash and no trailing slash."
     source: https://github.com/advplyr/audiobookshelf/releases/tag/v2.37.2
 
-checked: "2.38.0"
+checked: "2.39.0"
