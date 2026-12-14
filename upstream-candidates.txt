@@ -1,5 +1,5 @@
 # One line per app waiting to be added: <id> <url> [<url>...]
 # A URL is a GitHub repo (its releases are fetched) or an official release notes page.
-linkwarden https://github.com/linkwarden/linkwarden
-vikunja https://github.com/go-vikunja/vikunja
-nginx-proxy-manager https://github.com/NginxProxyManager/nginx-proxy-manager
+firefly-iii https://github.com/firefly-iii/firefly-iii
+ghost https://github.com/TryGhost/Ghost
+outline https://github.com/outline/outline

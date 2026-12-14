@@ -1,0 +1,44 @@
+id: nginx-proxy-manager
+name: Nginx Proxy Manager
+homepage: https://nginxproxymanager.com
+upstream:
+  - https://github.com/NginxProxyManager/nginx-proxy-manager
+images:
+  - jc21/nginx-proxy-manager
+
+releases:
+  - version: "2.10.0"
+    breaking: true
+    actions:
+      - "Back up the `data` and `letsencrypt` folders before upgrading, and pin the previous tag `2.9.22` so you can go back."
+      - "The container now runs nginx and the backend as an unprivileged user (`PUID` and `PGID`). Do not start the image with a `user:` option in Docker: it refuses to run."
+      - "Configuration now prefers environment variables, and keys are written to a new file in `/data`. Renew your DNS certificates and check your hosts after the upgrade."
+    source: https://github.com/NginxProxyManager/nginx-proxy-manager/releases/tag/v2.10.0
+
+  - version: "2.12.0"
+    breaking: true
+    actions:
+      - "Back up the `data` and `letsencrypt` folders before upgrading. Renew your DNS certificates manually afterwards and check your hosts."
+      - "API responses now return real booleans instead of 0/1. Update scripts that read boolean fields."
+    source: https://github.com/NginxProxyManager/nginx-proxy-manager/releases/tag/v2.12.0
+
+  - version: "2.13.3"
+    breaking: true
+    actions:
+      - "This release adds a database migration. Back up the database and the `/data` mount before upgrading: going back to an earlier version afterwards is not easy."
+    source: https://github.com/NginxProxyManager/nginx-proxy-manager/releases/tag/v2.13.3
+
+  - version: "2.15.0"
+    breaking: true
+    actions:
+      - "The base image moved to Debian Trixie with new OpenResty, Certbot and Python. Your DNS plugins may stop working: check the Certbot docs and adjust plugin dependencies, then test certificate renewal."
+    source: https://github.com/NginxProxyManager/nginx-proxy-manager/releases/tag/v2.15.0
+
+  - version: "2.17.0"
+    breaking: true
+    actions:
+      - "Certbot was updated again: check that your DNS plugins still work."
+      - "If you use the EdgeDNS, Beget or Infomaniak DNS providers, create new DNS SSL certificates with them and remove the old ones."
+    source: https://github.com/NginxProxyManager/nginx-proxy-manager/releases/tag/v2.17.0
+
+checked: "2.17.1"

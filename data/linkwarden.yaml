@@ -1,0 +1,22 @@
+id: linkwarden
+name: Linkwarden
+homepage: https://linkwarden.app
+upstream:
+  - https://github.com/linkwarden/linkwarden
+images:
+  - ghcr.io/linkwarden/linkwarden
+
+releases:
+  - version: "2.10.1"
+    breaking: true
+    actions:
+      - "Manual (non-Docker) installs only: the folder structure became a monorepo. Follow the updated manual installation docs before restarting."
+    source: https://github.com/linkwarden/linkwarden/releases/tag/v2.10.1
+
+  - version: "2.13.3"
+    breaking: true
+    actions:
+      - "Manual (non-Docker) installs only: run `corepack enable` so the pinned Yarn v4.12.0 is used."
+    source: https://github.com/linkwarden/linkwarden/releases/tag/v2.13.3
+
+checked: "2.17.0"
