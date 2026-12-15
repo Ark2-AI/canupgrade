@@ -51,4 +51,4 @@ releases:
       - "`vapid_key` is removed from the Application REST API entity and the deprecated `tootctl accounts fix-duplicate` command is removed. Relay setup now uses the relay handle instead of an inbox URL."
     source: https://github.com/mastodon/mastodon/releases/tag/v5.0.0
 
-checked: "5.0.1"
+checked: "5.0.2"
