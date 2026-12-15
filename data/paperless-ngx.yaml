@@ -56,4 +56,4 @@ releases:
       - "Check `PAPERLESS_ALLOWED_HOSTS`: some installs need to adjust it for this release."
     source: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.5.0
 
-checked: "3.6.0"
+checked: "3.6.1"
