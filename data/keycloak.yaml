@@ -4,7 +4,7 @@ homepage: https://www.keycloak.org
 upstream:
   - https://github.com/keycloak/keycloak
   - https://www.keycloak.org/docs/latest/upgrading/index.html
-checked: "26.8.2"
+checked: "26.8.3"
 images:
   - quay.io/keycloak/keycloak
 
@@ -22,4 +22,13 @@ releases:
       - "The hostname v1 feature is removed: migrate to hostname v2 first if you still use it."
       - "All user sessions are now persisted in the database. With a custom Infinispan config, limit the `sessions`, `clientSessions`, `offlineSessions` and `offlineClientSessions` caches as shown in the guide."
       - "Additional datasources must use XA (`--transaction-xa-enabled=true` for the default one). The GELF log handler is removed, and `/js/keycloak.js` is no longer served by the server."
+    source: https://www.keycloak.org/docs/latest/upgrading/index.html
+
+  - version: "26.8.3"
+    breaking: true
+    actions:
+      - "The pushed authorization request (PAR) endpoint now rejects with `invalid_request` any request whose parameters exceed the size limits, instead of ignoring them. If your clients push large requests, raise `--spi-login-protocol--openid-connect--add-req-params-max-size`, `--add-req-params-max-number` or `--req-params-default-max-size`."
+      - "Consider setting `--spi-login-protocol--openid-connect--add-req-params-max-overall-size` to a value that fits your largest legitimate request: it is unlimited by default."
+      - "CIBA backchannel authentication now limits parameter sizes (`login_hint` is capped at 255 characters, other standard parameters at 4,000). Oversized values are silently dropped, so raise `--spi-login-protocol--openid-connect--req-params-max-size--login_hint` or `--req-params-default-max-size` if your clients send longer values."
+      - "The size limit for additional parameters now counts the parameter name as well as the value."
     source: https://www.keycloak.org/docs/latest/upgrading/index.html
