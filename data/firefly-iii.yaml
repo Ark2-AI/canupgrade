@@ -1,0 +1,17 @@
+id: firefly-iii
+name: Firefly III
+homepage: https://www.firefly-iii.org
+upstream:
+  - https://github.com/firefly-iii/firefly-iii
+images:
+  - fireflyiii/core
+  - fireflyiii/data-importer
+
+releases:
+  - version: "6.6.0"
+    breaking: true
+    actions:
+      - "All OAuth tokens and clients are invalidated by this upgrade. Generate new tokens and reconfigure every integration that uses them (Home Assistant, AI agents, the Firefly III Data Importer)."
+    source: https://github.com/firefly-iii/firefly-iii/releases/tag/v6.6.0
+
+checked: "6.7.20"
