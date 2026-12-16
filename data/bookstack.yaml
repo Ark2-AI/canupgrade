@@ -75,8 +75,14 @@ releases:
       - "Webhook payloads rename `summary` fields to `changelog`. Update webhook consumers."
     source: https://www.bookstackapp.com/docs/admin/updates/
 
+  - version: "26.12.1"
+    breaking: false
+    actions:
+      - "If you use SAML2 sign-in, test it after updating: metadata fetching and authentication response checks are stricter in this release."
+    source: https://github.com/BookStackApp/BookStack/releases/tag/v26.12.1
+
 notes:
   - text: "Read the version-specific instructions for every release between your version and the target: they also list security fixes."
     source: https://www.bookstackapp.com/docs/admin/updates/
 
-checked: "26.12"
+checked: "26.12.1"
